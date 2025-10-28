@@ -1,0 +1,547 @@
+<html lang="pt-BR"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>André Leal — Portfólio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0f14;
+            --card: #0f1720;
+            --muted: #94a3b8;
+            --accent: linear-gradient(90deg, #7c3aed, #06b6d4);
+            --glass: rgba(255, 255, 255, 0.03);
+            --radius: 14px;
+            --gap: 18px;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 600px at 10% 20%, rgba(124, 58, 237, 0.08), transparent),
+                radial-gradient(1000px 400px at 90% 80%, rgba(6, 182, 212, 0.05), transparent),
+                var(--bg);
+            color: #e6eef8;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 36px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 34px;
+        }
+
+        .brand {
+            display: flex;
+            gap: 16px;
+            align-items: center
+        }
+
+        .logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            background: var(--glass);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6), inset 0 -6px 16px rgba(255, 255, 255, 0.02);
+            font-weight: 800;
+            font-size: 20px;
+            color: #fff
+        }
+
+        .name {
+            line-height: 1
+        }
+
+        .name h1 {
+            margin: 0;
+            font-size: 20px
+        }
+
+        .name p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        nav {
+            display: flex;
+            gap: 12px
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: var(--muted);
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            border-color: rgba(255, 255, 255, 0.14);
+            color: #fff
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 28px;
+            align-items: center;
+            margin-bottom: 40px
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+        }
+
+        .about h2 {
+            margin: 0 0 8px 0;
+            font-size: 22px
+        }
+
+        .about p {
+            color: var(--muted);
+            margin: 0 0 14px 0
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .profile-card {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            text-align: center
+        }
+
+        .avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, #0f1725, #0b1220);
+            display: grid;
+            place-items: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: #fff
+        }
+
+        .contact {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%
+        }
+
+        .contact a {
+            display: block;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .contact a:hover {
+            color: #fff
+        }
+
+        /* Projects */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0 14px 0
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .project {
+            background: var(--card);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .project .meta {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .thumb {
+            width: 56px;
+            height: 46px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #111827, #0b1220);
+            display: grid;
+            place-items: center;
+            color: var(--muted);
+            font-weight: 700
+        }
+
+        .project h3 {
+            margin: 0;
+            font-size: 16px
+        }
+
+        .project p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .project .actions {
+            margin-top: auto;
+            display: flex;
+            gap: 8px
+        }
+
+        .link {
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: transparent;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 700
+        }
+
+        .link:hover {
+            color: #fff
+        }
+
+        footer {
+            margin-top: 36px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        /* Responsive */
+        @media (max-width:980px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media (max-width:600px) {
+            body {
+                padding: 18px
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px
+            }
+
+            .brand {
+                width: 100%;
+                justify-content: space-between
+            }
+        }
+
+        /* small animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(8px);
+            animation: fadeUp .6s ease forwards
+        }
+
+        .stagger-1 {
+            animation-delay: 0.05s
+        }
+
+        .stagger-2 {
+            animation-delay: 0.12s
+        }
+
+        .stagger-3 {
+            animation-delay: 0.18s
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo">AL</div>
+                <div class="name">
+                    <h1>André Leal da Silva</h1>
+                    <p>Desenvolvedor Front‑End • HTML • CSS • JavaScript</p>
+                </div>
+            </div>
+            <nav>
+                <button class="btn" onclick="scrollToSection('projects')">Projetos</button>
+                <button class="btn" onclick="scrollToSection('contact')">Contato</button>
+                <button class="btn" id="downloadBtn" onclick="downloadSite()">Baixar HTML</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="card about fade-up stagger-1" style="animation-delay: 0s;">
+                    <h2>Olá, eu sou o André 👋</h2>
+                    <p>Sou estudante do ensino médio, trabalho na área de logística e estou aprendendo programação —
+                        focando em Python e desenvolvimento web. Gosto de construir projetos práticos: jogos
+                        simples,
+                        sites e automações.</p>
+
+                    <div style="margin-top:16px">
+                        <h4 style="margin:0 0 10px 0">Habilidades</h4>
+                        <div class="skills">
+                            <div class="pill">HTML</div>
+                            <div class="pill">CSS</div>
+                            <div class="pill">JavaScript</div>
+                            <div class="pill">Python (básico)</div>
+                            <div class="pill">Git</div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="card profile-card fade-up stagger-2" style="animation-delay: 0.06s;">
+                    <div class="avatar-placeholder">AL</div>
+                    <div style="font-weight:700">André Leal da Silva</div>
+                    <div style="color:var(--muted);font-size:13px">Diadema, São Paulo • 2º ano EM</div>
+
+                    <div class="contact">
+                        <a href="#contact">Enviar mensagem</a>
+                        <a href="#projects">Ver projetos</a>
+                    </div>
+                </aside>
+            </section>
+
+            <section id="projects" style="margin-top:18px">
+                <div class="section-title">
+                    <h3 style="margin:0">Projetos</h3>
+                    <div style="color:var(--muted);font-size:13px">Clique em "Abrir" para ver (exemplos)</div>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="project fade-up stagger-1" style="animation-delay: 0.12s;">
+                        <div class="meta">
+                            <div class="thumb">PY</div>
+                            <div>
+                                <h3>Jogo em Python: Herói vs Monstros</h3>
+                                <p>Protótipo em Pygame — demo e código no repositório.</p>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <a class="link" href="https://example.com/jogo-heroimonstros" target="_blank" rel="noopener">Abrir (demo)</a>
+                            <a class="link" href="https://github.com/andre-leal/jogo-heroimonstros" target="_blank" rel="noopener">Ver código (GitHub)</a>
+                        </div>
+                    </article>
+
+                    <article class="project fade-up stagger-2" style="animation-delay: 0.18s;">
+                        <div class="meta">
+                            <div class="thumb">WEB</div>
+                            <div>
+                                <h3>Site de Eletrônicos (mock)</h3>
+                                <p>Landing page com catálogo — versão hospedada e repositório disponíveis.</p>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <a class="link" href="https://example.com/site-eletronicos" target="_blank" rel="noopener">Abrir (demo)</a>
+                            <a class="link" href="https://github.com/andre-leal/site-eletronicos" target="_blank" rel="noopener">Ver código (GitHub)</a>
+                        </div>
+                    </article>
+
+                    <article class="project fade-up stagger-3" style="animation-delay: 0.24s;">
+                        <div class="meta">
+                            <div class="thumb">AUT</div>
+                            <div>
+                                <h3>Automação Mercado Livre (protótipo)</h3>
+                                <p>Scripts e planilhas — documentação e repositório com exemplos.</p>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <a class="link" href="https://example.com/automacao-mercadolivre" target="_blank" rel="noopener">Abrir (doc)</a>
+                            <a class="link" href="https://github.com/andre-leal/automacao-ml" target="_blank" rel="noopener">Ver código (GitHub)</a>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <section id="contact" style="margin-top:28px">
+                <div class="card fade-up stagger-2" style="animation-delay: 0.3s;">
+                    <div class="section-title">
+                        <h3 style="margin:0">Contato</h3>
+                        <div style="color:var(--muted);font-size:13px">Vamos conversar — disponível para projetos
+                            pequenos e freelas.</div>
+                    </div>
+
+                    <form onsubmit="event.preventDefault(); sendMessage();" style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+                        <input id="name" placeholder="Seu nome" style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff" required="">
+                        <input id="email" placeholder="seu@email.com" style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff" required="">
+                        <textarea id="message" placeholder="Mensagem" rows="4" style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff" required=""></textarea>
+                        <div style="display:flex;gap:10px">
+                            <button class="btn" type="submit">Enviar</button>
+                            <button class="btn" type="button" onclick="clearForm()">Limpar</button>
+                        </div>
+                        <div id="status" style="color:var(--muted);font-size:13px"></div>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            © <span id="year">2025</span> André Leal — Portfólio • Feito com HTML, CSS e JavaScript
+        </footer>
+    </div>
+
+    <script>
+        // small helpers and demo interactions
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.fade-up').forEach((el, i) => { el.style.animationDelay = (i * 0.06) + 's'; });
+        });
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (!el) return window.scrollTo({ top: 0, behavior: 'smooth' });
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openProject(title, desc) {
+            alert(title + "\n\n" + desc + "\n\n(Esse é um exemplo — você pode substituir por link ou demo real.)");
+        }
+
+        function copyText(text) {
+            navigator.clipboard?.writeText(text).then(() => {
+                alert('Descrição copiada para a área de transferência.');
+            }).catch(() => { alert('Não foi possível copiar — copie manualmente: ' + text); });
+        }
+
+        function sendMessage() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const status = document.getElementById('status');
+            if (!name || !email || !message) { status.textContent = 'Preencha todos os campos.'; return; }
+            // Demo: aqui você integraria com backend / email. Por enquanto apenas mostra confirmação.
+            status.textContent = 'Mensagem enviada! (demo)';
+            setTimeout(() => { status.textContent = ''; clearForm(); }, 2200);
+        }
+
+        function clearForm() {
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
+        }
+
+        function downloadSite() {
+            const html = document.documentElement.outerHTML;
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'portfolio-andre-leal.html';
+            document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        }
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>
